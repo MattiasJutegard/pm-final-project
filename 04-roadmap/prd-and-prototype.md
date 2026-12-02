@@ -14,6 +14,9 @@
 - **My shareable prototype URL:** _(not filled in)_
 
 
+
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -22,89 +25,64 @@
 <title>StreamLine Spotlight Roadmap</title>
 <style>
 :root{
-  --bg:#0f172a;
-  --surface:#111827;
-  --card:#1f2937;
-  --text:#f8fafc;
-  --muted:#94a3b8;
-  --border:#334155;
+  --bg:#f6f8fb;
+  --card:#ffffff;
+  --text:#1f2937;
+  --muted:#6b7280;
+  --border:#e5e7eb;
 
-  --quick:#22c55e;
-  --major:#3b82f6;
-  --fill:#f59e0b;
-  --sink:#ef4444;
+  --now:#10b981;
+  --next:#3b82f6;
+  --later:#8b5cf6;
 
-  --now:#2563eb;
-  --next:#7c3aed;
-  --later:#475569;
-  --cut:#991b1b;
+  --q-high:#16a34a;
+  --q-medium:#f59e0b;
+  --q-low:#64748b;
 }
 
-*{
-  box-sizing:border-box;
-}
-
+*{box-sizing:border-box;}
 body{
   margin:0;
   font-family:Inter,Segoe UI,Arial,sans-serif;
-  background:linear-gradient(180deg,#0f172a 0%,#020617 100%);
+  background:var(--bg);
   color:var(--text);
 }
 
 header{
-  padding:32px;
-  border-bottom:1px solid var(--border);
-  background:rgba(15,23,42,.95);
-  position:sticky;
-  top:0;
-  z-index:10;
-  backdrop-filter:blur(8px);
+  padding:32px 40px;
+  background:#0f172a;
+  color:white;
 }
 
-h1{
+header h1{
   margin:0;
   font-size:2rem;
 }
 
-.subtitle{
-  margin-top:8px;
-  color:var(--muted);
-}
-
-.meta{
-  display:flex;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-top:16px;
-}
-
-.meta-pill{
-  padding:8px 12px;
-  background:#1e293b;
-  border:1px solid var(--border);
-  border-radius:999px;
-  color:var(--muted);
-  font-size:.9rem;
-}
-
-.container{
-  padding:24px;
+header p{
+  margin:8px 0 0;
+  opacity:.85;
 }
 
 .controls{
+  padding:16px 40px;
   display:flex;
-  flex-wrap:wrap;
   gap:10px;
-  margin-bottom:24px;
+  flex-wrap:wrap;
+  background:white;
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:10;
 }
 
 button{
   border:none;
-  cursor:pointer;
-  padding:10px 16px;
+  padding:10px 14px;
   border-radius:10px;
-  background:#1e293b;
-  color:white;
+  cursor:pointer;
+  font-weight:600;
+  background:#e5e7eb;
   transition:.2s;
 }
 
@@ -112,141 +90,134 @@ button:hover{
   transform:translateY(-1px);
 }
 
+button.active{
+  background:#111827;
+  color:white;
+}
+
 .board{
   display:grid;
   grid-template-columns:repeat(3,1fr);
-  gap:20px;
+  gap:24px;
+  padding:32px 40px;
 }
 
 .lane{
-  border:1px solid var(--border);
-  border-radius:18px;
-  padding:18px;
   min-height:500px;
-  background:rgba(15,23,42,.6);
 }
 
 .lane-header{
   display:flex;
-  justify-content:space-between;
   align-items:center;
+  justify-content:space-between;
   margin-bottom:16px;
 }
 
 .lane-title{
   font-size:1.1rem;
-  font-weight:700;
+  font-weight:800;
 }
 
 .count{
-  color:var(--muted);
-  font-size:.9rem;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:999px;
+  padding:4px 10px;
+  font-size:.85rem;
 }
 
-.now .lane-title{color:#93c5fd;}
-.next .lane-title{color:#c4b5fd;}
-.later .lane-title{color:#cbd5e1;}
+.cards{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
 
 .card{
   background:var(--card);
   border:1px solid var(--border);
-  border-radius:14px;
-  padding:14px;
-  margin-bottom:12px;
-  transition:.2s ease;
+  border-radius:16px;
+  padding:16px;
+  box-shadow:0 4px 18px rgba(0,0,0,.04);
+  transition:.22s;
 }
 
 .card:hover{
   transform:translateY(-2px);
-  border-color:#60a5fa;
+  box-shadow:0 10px 24px rgba(0,0,0,.08);
 }
 
-.card-top{
+.card h3{
+  margin:0 0 10px;
+  font-size:1rem;
+}
+
+.meta{
   display:flex;
   justify-content:space-between;
-  align-items:flex-start;
+  align-items:center;
   gap:10px;
-}
-
-.feature{
-  font-weight:700;
-  line-height:1.3;
-}
-
-.code{
-  color:#60a5fa;
-  font-size:.85rem;
-}
-
-.rationale{
-  margin-top:10px;
-  font-size:.94rem;
-  color:#cbd5e1;
-  line-height:1.45;
+  margin-bottom:10px;
 }
 
 .badge{
+  font-size:.75rem;
+  font-weight:700;
+  color:white;
   padding:6px 10px;
   border-radius:999px;
-  font-size:.75rem;
-  white-space:nowrap;
-  font-weight:700;
 }
 
-.quick{background:rgba(34,197,94,.2);color:#86efac;}
-.major{background:rgba(59,130,246,.2);color:#93c5fd;}
-.fill{background:rgba(245,158,11,.2);color:#fcd34d;}
-.sink{background:rgba(239,68,68,.2);color:#fca5a5;}
+.high{background:var(--q-high);}
+.medium{background:var(--q-medium);}
+.low{background:var(--q-low);}
+
+.rationale{
+  color:var(--muted);
+  line-height:1.45;
+  font-size:.92rem;
+}
+
+.now .lane-title{color:var(--now);}
+.next .lane-title{color:var(--next);}
+.later .lane-title{color:var(--later);}
+
+.section{
+  padding:0 40px 40px;
+}
 
 .cut-list{
-  margin-top:32px;
-  border:1px solid rgba(239,68,68,.3);
+  background:white;
+  border:1px solid var(--border);
   border-radius:18px;
-  padding:20px;
-  background:rgba(127,29,29,.15);
+  padding:22px;
 }
 
-.cut-title{
-  color:#fca5a5;
-  font-size:1.2rem;
-  font-weight:700;
-  margin-bottom:16px;
+.cut-list h2{
+  margin-top:0;
 }
 
 .cut-grid{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
   gap:12px;
 }
 
-.cut-card{
-  background:#1f2937;
-  border:1px solid rgba(239,68,68,.2);
+.cut-item{
+  border:1px dashed #cbd5e1;
   border-radius:12px;
-  padding:14px;
+  padding:12px;
+  background:#fafafa;
 }
 
-.cut-card h4{
-  margin:0 0 8px;
+.cut-item strong{
+  display:block;
+  margin-bottom:4px;
 }
 
-.cut-card p{
-  margin:0;
-  color:#cbd5e1;
-  font-size:.92rem;
-}
-
-.legend{
-  margin-top:20px;
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-}
-
-.legend span{
-  padding:8px 12px;
-  border-radius:999px;
-  font-size:.85rem;
+footer{
+  text-align:center;
+  color:var(--muted);
+  padding:20px 30px 40px;
 }
 
 @media (max-width:1000px){
@@ -259,171 +230,159 @@ button:hover{
 <body>
 
 <header>
-  <h1>🎯 StreamLine Spotlight Roadmap</h1>
-  <div class="subtitle">
-    Persona: <strong>The Overwhelmed Discoverer</strong> • Goal: Increase Start Playing Rate
-  </div>
-
-  <div class="meta">
-    <div class="meta-pill">👥 Team: 2 Engineers + 1 Designer</div>
-    <div class="meta-pill">📅 NOW = 3-Week Sprint</div>
-    <div class="meta-pill">📈 Metric: Start Playing Rate</div>
-    <div class="meta-pill">⚡ Focus: Reduce Discovery Friction</div>
-  </div>
+  <h1>📍 StreamLine Spotlight Roadmap</h1>
+  <p>Team: 2 Engineers + 1 Designer • Interactive Product Prioritization</p>
 </header>
 
-<div class="container">
+<div class="controls">
+  <button class="active" onclick="filterCards('all', this)">All</button>
+  <button onclick="filterCards('high', this)">High Impact</button>
+  <button onclick="filterCards('medium', this)">Medium Impact</button>
+  <button onclick="filterCards('low', this)">Low Impact</button>
+</div>
 
-  <div class="controls">
-    <button onclick="expandAll()">Expand All</button>
-    <button onclick="collapseAll()">Collapse All</button>
-  </div>
+<div class="board">
 
-  <div class="board">
+  <section class="lane now">
+    <div class="lane-header">
+      <div class="lane-title">NOW</div>
+      <div class="count">3-Week Sprint</div>
+    </div>
 
-    <!-- NOW -->
-    <section class="lane now">
-      <div class="lane-header">
-        <div class="lane-title">NOW</div>
-        <div class="count">2 Features</div>
+    <div class="cards">
+
+      <div class="card high-card" data-priority="high">
+        <div class="meta">
+          <h3>A2 · Why You'll Love This Label</h3>
+          <span class="badge high">HIGH VALUE / LOW EFFORT</span>
+        </div>
+        <div class="rationale">
+          Increases click-through and discovery by immediately explaining why a title appears in Spotlight. High user clarity with minimal implementation effort.
+        </div>
       </div>
 
-      <details class="card" open>
-        <summary class="card-top">
-          <div>
-            <div class="code">A2</div>
-            <div class="feature">Why You'll Love This Label</div>
-          </div>
-          <span class="badge quick">Quick Win</span>
-        </summary>
-        <div class="rationale">
-          Helps overwhelmed users make faster viewing decisions by explaining why a title matches their taste, directly reducing decision paralysis.
+      <div class="card high-card" data-priority="high">
+        <div class="meta">
+          <h3>A5 · Personalized Spotlight Queue</h3>
+          <span class="badge high">HIGH VALUE / HIGH CONFIDENCE</span>
         </div>
-      </details>
-
-      <details class="card" open>
-        <summary class="card-top">
-          <div>
-            <div class="code">A5</div>
-            <div class="feature">Personalized Spotlight Queue</div>
-          </div>
-          <span class="badge major">Major Project</span>
-        </summary>
         <div class="rationale">
-          Creates a highly relevant "Your Spotlight" experience tailored to the user's preferences, strongly supporting the Start Playing metric.
+          Delivers the strongest personalization payoff while leveraging existing recommendation infrastructure. Directly supports engagement and retention goals.
         </div>
-      </details>
-
-    </section>
-
-    <!-- NEXT -->
-    <section class="lane next">
-      <div class="lane-header">
-        <div class="lane-title">NEXT</div>
-        <div class="count">1 Feature</div>
       </div>
 
-      <details class="card" open>
-        <summary class="card-top">
-          <div>
-            <div class="code">A1</div>
-            <div class="feature">Spotlight Curated Rail</div>
-          </div>
-          <span class="badge quick">Quick Win</span>
-        </summary>
-        <div class="rationale">
-          Editorially curated content reduces browsing fatigue and offers a simple path toward discovery without relying entirely on recommendation algorithms.
+    </div>
+  </section>
+
+  <section class="lane next">
+    <div class="lane-header">
+      <div class="lane-title">NEXT</div>
+      <div class="count">Following 1-2 Sprints</div>
+    </div>
+
+    <div class="cards">
+
+      <div class="card medium-card" data-priority="medium">
+        <div class="meta">
+          <h3>A1 · Spotlight Curated Rail</h3>
+          <span class="badge medium">MEDIUM VALUE</span>
         </div>
-      </details>
-
-    </section>
-
-    <!-- LATER -->
-    <section class="lane later">
-      <div class="lane-header">
-        <div class="lane-title">LATER</div>
-        <div class="count">2 Features</div>
+        <div class="rationale">
+          Establishes a dedicated Spotlight destination and improves visibility of curated content. Valuable foundation but less impactful than personalization work.
+        </div>
       </div>
 
-      <details class="card" open>
-        <summary class="card-top">
-          <div>
-            <div class="code">A3</div>
-            <div class="feature">Hidden Gem Badge</div>
-          </div>
-          <span class="badge fill">Fill-In</span>
-        </summary>
-        <div class="rationale">
-          Encourages exploration of overlooked content, but delivers a smaller impact on playback conversion than personalization improvements.
+    </div>
+  </section>
+
+  <section class="lane later">
+    <div class="lane-header">
+      <div class="lane-title">LATER</div>
+      <div class="count">Backlog</div>
+    </div>
+
+    <div class="cards">
+
+      <div class="card medium-card" data-priority="medium">
+        <div class="meta">
+          <h3>A3 · Hidden Gem Badge</h3>
+          <span class="badge medium">MEDIUM VALUE / EXPERIMENT</span>
         </div>
-      </details>
-
-      <details class="card" open>
-        <summary class="card-top">
-          <div>
-            <div class="code">A6</div>
-            <div class="feature">Spotlight Digest Email</div>
-          </div>
-          <span class="badge sink">Time Sinker</span>
-        </summary>
         <div class="rationale">
-          May improve awareness and retention, but sits outside the critical viewing moment where discovery friction occurs.
+          Encourages exploration of under-discovered content but likely delivers incremental gains relative to current priorities.
         </div>
-      </details>
+      </div>
 
-    </section>
+      <div class="card low-card" data-priority="low">
+        <div class="meta">
+          <h3>A6 · Spotlight Digest Email</h3>
+          <span class="badge low">LOWER PRIORITY</span>
+        </div>
+        <div class="rationale">
+          Extends reach outside the product experience but introduces operational and engagement risks that should be validated later.
+        </div>
+      </div>
 
-  </div>
+    </div>
+  </section>
 
+</div>
+
+<section class="section">
   <div class="cut-list">
-    <div class="cut-title">✂️ Cut List</div>
+    <h2>✂️ Cut List</h2>
+    <p>Features deliberately removed to protect focus, delivery speed, and team capacity.</p>
 
     <div class="cut-grid">
 
-      <div class="cut-card">
-        <h4>A4 · Mood-Based Entry Point</h4>
-        <p>Adds decision steps instead of removing them during content discovery.</p>
+      <div class="cut-item">
+        <strong>A4</strong>
+        Mood-Based Entry Point
       </div>
 
-      <div class="cut-card">
-        <h4>A7 · Curator Profiles</h4>
-        <p>Interesting engagement feature but weak connection to Start Playing.</p>
+      <div class="cut-item">
+        <strong>A7</strong>
+        Curator Profiles
       </div>
 
-      <div class="cut-card">
-        <h4>A8 · Watch Party (Spotlight)</h4>
-        <p>Very high effort with minimal value against current discovery goals.</p>
+      <div class="cut-item">
+        <strong>A8</strong>
+        Watch Party (Spotlight)
       </div>
 
-      <div class="cut-card">
-        <h4>A9 · Advanced Filter Engine</h4>
-        <p>Optimizes for power users while increasing complexity for the target persona.</p>
+      <div class="cut-item">
+        <strong>A9</strong>
+        Advanced Filter Engine
       </div>
 
-      <div class="cut-card">
-        <h4>A10 · Offline Download (Spotlight)</h4>
-        <p>Improves consumption after selection but does not solve discovery friction.</p>
+      <div class="cut-item">
+        <strong>A10</strong>
+        Offline Download (Spotlight)
       </div>
 
     </div>
   </div>
+</section>
 
-  <div class="legend">
-    <span class="badge quick">Quick Win</span>
-    <span class="badge major">Major Project</span>
-    <span class="badge fill">Fill-In</span>
-    <span class="badge sink">Time Sinker</span>
-  </div>
-
-</div>
+<footer>
+  StreamLine Spotlight Roadmap • Single-File Interactive HTML
+</footer>
 
 <script>
-function expandAll(){
-  document.querySelectorAll("details").forEach(el => el.open = true);
-}
+function filterCards(priority, btn){
+  document.querySelectorAll('.controls button')
+    .forEach(b => b.classList.remove('active'));
 
-function collapseAll(){
-  document.querySelectorAll("details").forEach(el => el.open = false);
+  btn.classList.add('active');
+
+  document.querySelectorAll('.card').forEach(card => {
+    if(priority === 'all'){
+      card.style.display = 'block';
+    } else {
+      card.style.display =
+        card.dataset.priority === priority ? 'block' : 'none';
+    }
+  });
 }
 </script>
 
