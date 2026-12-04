@@ -13,6 +13,7 @@
 - **Where the prototype revealed a gap in my PRD logic (what I updated):** _(not filled in)_
 - **My shareable prototype URL:** _(not filled in)_
 
+<img width="1892" height="947" alt="image" src="https://github.com/user-attachments/assets/4b450d37-20cd-4e5b-bd8c-18fce491e581" />
 
 
 
