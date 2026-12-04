@@ -21,3 +21,6 @@ _____
 _Your main "aha" moment during the project process._
 
 _____
+
+
+<img width="1470" height="437" alt="image" src="https://github.com/user-attachments/assets/9d4ade25-49da-407e-92ef-5dc465bb28ce" />
