@@ -7,6 +7,8 @@
 ## High-level product roadmap
 
 _Future direction, key milestones, and phased execution over time._
+<img width="1907" height="950" alt="image" src="https://github.com/user-attachments/assets/d341d401-32f8-4788-b749-2e183cebe0d5" />
+
 
 _____
 
@@ -18,7 +20,8 @@ _____
 
 ## Wireframes / prototype
 
-_A visual or interactive model of your proposed solution._
+<img width="1892" height="947" alt="image" src="https://github.com/user-attachments/assets/2f59185b-7182-4935-b141-7769dc2b4b2d" />
+
 
 _[screenshot or link to your prototype]_
 
